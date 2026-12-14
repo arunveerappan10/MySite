@@ -15,8 +15,7 @@ interface PersonalProjectsSectionProps {
 }
 
 /** Projects & Hackathons as an editorial index: one hairline-separated row per project,
- * a large number, a small cover and the facts on the left, the story and links on the
- * right. Every row leads to the project's own page, which carries no image. */
+ * the cover and the facts on the left, the story and links on the right. Every row leads to the project's own page, which carries no image. */
 export function PersonalProjectsSection({ section, projects }: PersonalProjectsSectionProps) {
   if (projects.length === 0) return null;
 
@@ -48,28 +47,26 @@ function ProjectRow({ project, index }: { project: PersonalProjectRow; index: nu
       />
 
       <div className="md:col-span-4">
-        <div className="font-display text-5xl md:text-6xl leading-none text-muted-foreground/40 transition-colors duration-500 group-hover:text-primary">
-          {String(index + 1).padStart(2, "0")}
-        </div>
         {project.image_url && (
           <Link
             href={href}
             tabIndex={-1}
             aria-hidden
-            className="mt-6 inline-flex max-w-full rounded-xl border border-[color:var(--hairline)] bg-card p-3 transition-colors duration-500 group-hover:border-primary/40"
+            className="mb-6 block overflow-hidden rounded-xl border border-[color:var(--hairline)] bg-card p-3 transition-colors duration-500 group-hover:border-primary/40"
           >
-            {/* Small, at its own shape: covers range from wide logos to screenshots, so the
-                box fits the image rather than cropping it to a fixed frame. */}
+            {/* Fills the column's width at its own shape — wide logos stay wide, screenshots
+                stay whole. Tall images are capped and letterboxed rather than cropped. */}
             <Image
               src={project.image_url}
               alt=""
-              width={384}
-              height={216}
-              className="block h-auto w-auto max-h-28 max-w-full rounded-md"
+              width={768}
+              height={432}
+              sizes="(min-width: 1152px) 22rem, (min-width: 768px) 33vw, 100vw"
+              className="block h-auto max-h-64 w-full rounded-md object-contain transition-transform duration-700 group-hover:scale-[1.02]"
             />
           </Link>
         )}
-        <div className="mt-6 font-mono-tight text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+        <div className="font-mono-tight text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
           {PROJECT_TYPE_LABELS[project.project_type]} · {project.date_label}
         </div>
         {project.result && (
