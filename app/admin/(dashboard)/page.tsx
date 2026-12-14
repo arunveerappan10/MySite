@@ -10,6 +10,7 @@ import { getRecognitions } from "@/lib/queries/recognitions";
 import { getSkillGroups } from "@/lib/queries/skill-groups";
 import { getSocialLinks } from "@/lib/queries/social-links";
 import { getTestimonials } from "@/lib/queries/testimonials";
+import { getVolunteeringEntries } from "@/lib/queries/volunteering";
 
 /** null count = that collection's query failed; rendered as "—" rather than taking down the page. */
 async function countOf(query: () => Promise<{ length: number }[] | unknown[]>) {
@@ -39,6 +40,7 @@ export default async function DashboardHomePage() {
     testimonials,
     certifications,
     education,
+    volunteering,
     interests,
     socialLinks,
   ] = await Promise.all([
@@ -50,6 +52,7 @@ export default async function DashboardHomePage() {
     countOf(getTestimonials),
     countOf(getCertifications),
     countOf(getEducationEntries),
+    countOf(getVolunteeringEntries),
     countOf(getInterests),
     countOf(getSocialLinks),
   ]);
@@ -63,6 +66,7 @@ export default async function DashboardHomePage() {
     { label: "Testimonials", count: testimonials },
     { label: "Certifications", count: certifications },
     { label: "Education", count: education },
+    { label: "Volunteering", count: volunteering },
     { label: "Interests", count: interests },
     { label: "Social links", count: socialLinks },
   ];

@@ -30,7 +30,7 @@ admin dashboard.
 Every piece of public content is editable without touching code: Hero/About/Contact
 copy, site-wide settings, section order and labels, and full create/edit/publish/delete/
 reorder CRUD for Projects, Experience, Skills, Testimonials, Recognitions,
-Certifications, Education, Interests, and Social Links — each with image upload. A
+Certifications, Education, Volunteering, Interests, and Social Links — each with image upload. A
 contact-form inbox (`/admin/enquiries`) tracks submissions with read/archived status.
 
 ## Scripts

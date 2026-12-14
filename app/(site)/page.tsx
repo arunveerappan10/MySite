@@ -9,6 +9,7 @@ import { InterestsSection } from "@/components/site/sections/interests-section";
 import { RecognitionSection } from "@/components/site/sections/recognition-section";
 import { SkillsSection } from "@/components/site/sections/skills-section";
 import { TestimonialsSection } from "@/components/site/sections/testimonials-section";
+import { VolunteeringSection } from "@/components/site/sections/volunteering-section";
 import { WorkSection } from "@/components/site/sections/work-section";
 import type { SectionKey } from "@/lib/constants";
 import { getCertifications } from "@/lib/queries/certifications";
@@ -23,6 +24,7 @@ import { getSettings } from "@/lib/queries/settings";
 import { getSkillGroups } from "@/lib/queries/skill-groups";
 import { getSocialLinks } from "@/lib/queries/social-links";
 import { getTestimonials } from "@/lib/queries/testimonials";
+import { getVolunteeringEntries } from "@/lib/queries/volunteering";
 import type { SectionRow } from "@/lib/types";
 
 export default async function HomePage() {
@@ -37,6 +39,7 @@ export default async function HomePage() {
     testimonials,
     certifications,
     education,
+    volunteering,
     interests,
     socialLinks,
   ] = await Promise.all([
@@ -50,6 +53,7 @@ export default async function HomePage() {
     getTestimonials(),
     getCertifications(),
     getEducationEntries(),
+    getVolunteeringEntries(),
     getInterests(),
     getSocialLinks(),
   ]);
@@ -69,6 +73,9 @@ export default async function HomePage() {
       <CertificationsSection section={section} certifications={certifications} />
     ),
     education: (section) => <EducationSection section={section} entries={education} />,
+    volunteering: (section) => (
+      <VolunteeringSection section={section} entries={volunteering} />
+    ),
     interests: (section) => <InterestsSection section={section} interests={interests} />,
     contact: (section) => (
       <ContactSection

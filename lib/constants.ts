@@ -12,6 +12,7 @@ export const SECTION_KEYS = [
   "testimonials",
   "certifications",
   "education",
+  "volunteering",
   "interests",
   "contact",
 ] as const;

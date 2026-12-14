@@ -4,6 +4,7 @@ import {
   Briefcase,
   GraduationCap,
   Heart,
+  HeartHandshake,
   History,
   Inbox,
   LayoutDashboard,
@@ -28,6 +29,7 @@ export const ADMIN_NAV_ITEMS = [
   { href: "/admin/recognitions", label: "Recognitions", icon: Award },
   { href: "/admin/certifications", label: "Certifications", icon: BadgeCheck },
   { href: "/admin/education", label: "Education", icon: GraduationCap },
+  { href: "/admin/volunteering", label: "Volunteering", icon: HeartHandshake },
   { href: "/admin/interests", label: "Interests", icon: Heart },
   { href: "/admin/social-links", label: "Social links", icon: Share2 },
 ] as const;

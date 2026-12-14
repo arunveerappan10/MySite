@@ -34,9 +34,9 @@ so the page loads unstyled and non-interactive. Recovery is stop the server,
 
 ## Content collections
 
-Nine collections are reorderable, publishable lists with full CRUD: `certifications`,
+Ten collections are reorderable, publishable lists with full CRUD: `certifications`,
 `education`, `experience`, `interests`, `projects`, `recognitions`, `skills`,
-`social-links`, `testimonials`. Each has an identical folder shape — `page.tsx`,
+`social-links`, `testimonials`, `volunteering`. Each has an identical folder shape — `page.tsx`,
 `actions.ts`, `loading.tsx`, a singular-named form and list component, `new/`, and
 `[id]/edit/`.
 
@@ -56,7 +56,8 @@ Adding a field to a collection means touching each layer that names it:
 | Public render | `components/site/sections/*-section.tsx` |
 
 File names are not always derivable from the collection name — `skills/` holds
-`skill-group-form.tsx`, and `projects` renders through `work-section.tsx`. Look, don't
+`skill-group-form.tsx`, `projects` renders through `work-section.tsx`, and
+`volunteering` is stored in the `volunteering_entries` table. Look, don't
 guess.
 
 ## Server actions

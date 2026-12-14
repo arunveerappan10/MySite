@@ -21,7 +21,7 @@ export const getSections = cache(async (): Promise<SectionRow[]> => {
   return (data ?? []) as SectionRow[];
 });
 
-/** Admin variant: all 10 rows regardless of is_published, for the Sections editor. */
+/** Admin variant: every row regardless of is_published, for the Sections editor. */
 export const getAllSectionsForAdmin = cache(async (): Promise<SectionRow[]> => {
   const supabase = await createClient();
   const { data, error } = await supabase
@@ -47,6 +47,7 @@ const SECTION_SOURCE_TABLES = {
   testimonials: "testimonials",
   certifications: "certifications",
   education: "education_entries",
+  volunteering: "volunteering_entries",
   interests: "interests",
 } as const;
 

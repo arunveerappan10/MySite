@@ -129,6 +129,24 @@ export interface EducationEntryRow extends Orderable, Timestamped {
   image_url: string | null;
 }
 
+export interface VolunteeringEntryRow extends Orderable, Timestamped {
+  id: string;
+  organization: string;
+  role: string;
+  /** Short cause tag, e.g. "Education" or "Environment". */
+  cause: string;
+  period_label: string;
+  description: string;
+  location: string | null;
+  /** Impact figures, e.g. { label: "Hours", value: "40+" }. Up to 4. */
+  highlights: KeyValue[];
+  image_url: string | null;
+  /** Uploaded proof file (documents/media bucket) or an external link. */
+  proof_url: string | null;
+  /** The organisation's or event's own page. */
+  link_url: string | null;
+}
+
 export interface InterestRow extends Orderable, Timestamped {
   id: string;
   label: string;
