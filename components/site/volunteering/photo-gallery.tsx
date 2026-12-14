@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Images, X } from "lucide-react";
+import { CREDENTIAL_LINK_CLASS, CREDENTIAL_LINK_LABEL_CLASS } from "@/components/site/credential-link";
 import {
   Dialog,
   DialogClose,
@@ -21,8 +22,9 @@ interface PhotoGalleryProps {
   title: string;
 }
 
-/** A "Photos" button that opens the entry's photos full-screen, one at a time, with
- * previous/next by button, arrow key, swipe, or the thumbnail strip. */
+/** A "View Photos" link, styled like the entry's Website/Certificate links, that opens
+ * the photos full-screen one at a time — previous/next by button, arrow key, swipe, or
+ * the thumbnail strip. Nothing advances on its own. */
 export function PhotoGallery({ photos, title }: PhotoGalleryProps) {
   const [index, setIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
@@ -35,10 +37,12 @@ export function PhotoGallery({ photos, title }: PhotoGalleryProps) {
 
   return (
     <Dialog onOpenChange={(open) => open && setIndex(0)}>
-      <DialogTrigger className="group/photos inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/5 px-4 py-2 text-sm font-medium text-primary transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-        <Images aria-hidden className="h-4 w-4" />
-        Photos
-        <span className="font-mono-tight text-[11px] opacity-80">{count}</span>
+      <DialogTrigger
+        className={`${CREDENTIAL_LINK_CLASS} cursor-pointer`}
+        aria-label={`View ${count} photo${count === 1 ? "" : "s"} of ${title}`}
+      >
+        <span className={CREDENTIAL_LINK_LABEL_CLASS}>View Photos</span>
+        <Images aria-hidden className="h-3 w-3" />
       </DialogTrigger>
 
       <DialogContent

@@ -55,7 +55,7 @@ export function VolunteeringEntry({ entry, index }: VolunteeringEntryProps) {
           </p>
 
           {hasActions && (
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[color:var(--hairline)] pt-5">
               <PhotoGallery photos={photos} title={`${entry.role} · ${entry.organization}`} />
               {entry.link_url && (
                 <CredentialLink
