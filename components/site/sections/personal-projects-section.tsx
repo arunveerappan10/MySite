@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Trophy } from "lucide-react";
 import { FadeIn } from "@/components/motion/fade-in";
@@ -7,121 +6,101 @@ import { SectionHeading } from "@/components/site/section-heading";
 import { PROJECT_TYPE_LABELS, personalProjectHref } from "@/lib/constants";
 import type { PersonalProjectRow, SectionRow } from "@/lib/types";
 
-const MAX_ROW_TAGS = 6;
+const MAX_CARD_TAGS = 6;
 
 interface PersonalProjectsSectionProps {
   section: SectionRow;
   projects: PersonalProjectRow[];
 }
 
-/** Projects & Hackathons as an editorial index: one hairline-separated row per project,
- * the cover and the facts on the left, the story and links on the right. Every row leads to the project's own page, which carries no image. */
+/** Projects & Hackathons: medium cards, two per row, holding the basics only — no image.
+ * The whole card opens the project's own page, where the cover and full write-up live. */
 export function PersonalProjectsSection({ section, projects }: PersonalProjectsSectionProps) {
   if (projects.length === 0) return null;
 
   return (
     <section id={section.key} className="py-24 md:py-32 border-b border-[color:var(--hairline)]">
       <SectionHeading eyebrow={section.eyebrow} heading={section.heading} />
-      <ol className="border-t border-[color:var(--hairline)]">
+      <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {projects.map((project, i) => (
-          <ProjectRow key={project.id} project={project} index={i} />
+          <ProjectCard key={project.id} project={project} index={i} />
         ))}
-      </ol>
+      </ul>
     </section>
   );
 }
 
-function ProjectRow({ project, index }: { project: PersonalProjectRow; index: number }) {
+function ProjectCard({ project, index }: { project: PersonalProjectRow; index: number }) {
   const href = personalProjectHref(project.slug);
-  const extraTags = project.tech_stack.length - MAX_ROW_TAGS;
+  const extraTags = project.tech_stack.length - MAX_CARD_TAGS;
 
   return (
     <FadeIn
       as="li"
-      delay={index * 0.08}
-      className="group relative grid grid-cols-1 gap-6 border-b border-[color:var(--hairline)] py-10 md:grid-cols-12 md:gap-10 md:py-14"
+      delay={index * 0.1}
+      className="shine-on-hover group relative flex flex-col rounded-2xl border border-[color:var(--hairline)] bg-card p-6 md:p-8 transition-all duration-500 ease-out hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_20px_50px_-25px_var(--primary)]"
     >
-      <span
-        aria-hidden
-        className="pointer-events-none absolute left-0 top-0 h-px w-full origin-left scale-x-0 bg-primary transition-transform duration-700 ease-out group-hover:scale-x-100"
-      />
-
-      <div className="md:col-span-4">
-        {project.image_url && (
-          <Link
-            href={href}
-            tabIndex={-1}
-            aria-hidden
-            className="mb-6 block overflow-hidden rounded-xl border border-[color:var(--hairline)] bg-card p-3 transition-colors duration-500 group-hover:border-primary/40"
-          >
-            {/* Fills the column's width at its own shape — wide logos stay wide, screenshots
-                stay whole. Tall images are capped and letterboxed rather than cropped. */}
-            <Image
-              src={project.image_url}
-              alt=""
-              width={768}
-              height={432}
-              sizes="(min-width: 1152px) 22rem, (min-width: 768px) 33vw, 100vw"
-              className="block h-auto max-h-64 w-full rounded-md object-contain transition-transform duration-700 group-hover:scale-[1.02]"
-            />
-          </Link>
-        )}
-        <div className="font-mono-tight text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <span className="font-mono-tight text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
           {PROJECT_TYPE_LABELS[project.project_type]} · {project.date_label}
-        </div>
+        </span>
         {project.result && (
-          <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/5 px-2.5 py-1 font-mono-tight text-[10px] uppercase tracking-[0.16em] text-primary">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/5 px-2.5 py-1 font-mono-tight text-[10px] uppercase tracking-[0.16em] text-primary">
             <Trophy aria-hidden className="h-3 w-3" />
             {project.result}
           </span>
         )}
-        {project.event_name && (
-          <p className="mt-3 text-sm text-muted-foreground">{project.event_name}</p>
-        )}
       </div>
 
-      <div className="md:col-span-8">
-        <h3 className="font-display text-3xl md:text-4xl leading-tight tracking-tight">
-          <Link
-            href={href}
-            className="transition-colors duration-500 hover:text-primary group-hover:text-primary"
+      <h3 className="mt-6 font-display text-2xl md:text-3xl leading-tight tracking-tight transition-colors duration-500 group-hover:text-primary">
+        {/* Stretched over the whole card, so clicking anywhere opens the project. The
+            GitHub/demo links below sit above it and still open on their own. */}
+        <Link
+          href={href}
+          className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary"
+        >
+          {project.title}
+        </Link>
+      </h3>
+      {project.event_name && (
+        <p className="mt-2 text-sm text-muted-foreground">{project.event_name}</p>
+      )}
+      <p className="mt-4 text-[15px] text-muted-foreground leading-relaxed">{project.summary}</p>
+
+      <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tech stack">
+        {project.tech_stack.slice(0, MAX_CARD_TAGS).map((tech) => (
+          <li
+            key={tech}
+            className="text-[10px] font-mono-tight uppercase tracking-[0.15em] px-2.5 py-1 rounded-full border border-[color:var(--hairline)] text-muted-foreground group-hover:border-primary/40 group-hover:text-foreground transition-colors duration-500"
           >
-            {project.title}
-          </Link>
-        </h3>
-        <p className="mt-4 max-w-2xl text-[15px] md:text-base text-muted-foreground leading-relaxed">
-          {project.summary}
-        </p>
+            {tech}
+          </li>
+        ))}
+        {extraTags > 0 && (
+          <li className="text-[10px] font-mono-tight uppercase tracking-[0.15em] px-2.5 py-1 text-muted-foreground">
+            +{extraTags}
+          </li>
+        )}
+      </ul>
 
-        <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tech stack">
-          {project.tech_stack.slice(0, MAX_ROW_TAGS).map((tech) => (
-            <li
-              key={tech}
-              className="text-[10px] font-mono-tight uppercase tracking-[0.15em] px-2.5 py-1 rounded-full border border-[color:var(--hairline)] text-muted-foreground group-hover:border-primary/40 group-hover:text-foreground transition-colors duration-500"
-            >
-              {tech}
-            </li>
-          ))}
-          {extraTags > 0 && (
-            <li className="text-[10px] font-mono-tight uppercase tracking-[0.15em] px-2.5 py-1 text-muted-foreground">
-              +{extraTags}
-            </li>
-          )}
-        </ul>
-
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Link
-            href={href}
-            className="group/details inline-flex items-center gap-2 rounded-full border border-foreground px-4 py-2 text-sm transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
+      <div className="mt-auto pt-7">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[color:var(--hairline)] pt-5">
+          <span
+            aria-hidden
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary"
           >
             View details
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/details:translate-x-0.5" />
-          </Link>
+            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+          </span>
           {project.github_url && (
-            <CredentialLink href={project.github_url} label="GitHub" ariaLabel={`${project.title} on GitHub`} />
+            <span className="relative z-10">
+              <CredentialLink href={project.github_url} label="GitHub" ariaLabel={`${project.title} on GitHub`} />
+            </span>
           )}
           {project.demo_url && (
-            <CredentialLink href={project.demo_url} label="Live demo" ariaLabel={`Live demo of ${project.title}`} />
+            <span className="relative z-10">
+              <CredentialLink href={project.demo_url} label="Live demo" ariaLabel={`Live demo of ${project.title}`} />
+            </span>
           )}
         </div>
       </div>
