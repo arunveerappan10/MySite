@@ -98,27 +98,27 @@ export default async function PersonalProjectPage({ params }: PageProps) {
         <p className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed">{project.summary}</p>
       </FadeIn>
 
-      {project.image_url && (
-        <FadeIn className="mt-12">
-          {/* Fills a frame up to 56rem wide at its own shape — never cropped. A tall image
-              stops at 28rem and is letterboxed rather than cut. unoptimized serves the
-              original file, so a large screenshot stays sharp at this size. */}
-          <figure className="w-full max-w-4xl rounded-2xl border border-[color:var(--hairline)] bg-card p-4 md:p-5">
-            <Image
-              src={project.image_url}
-              alt={`${project.title} cover`}
-              width={1200}
-              height={675}
-              unoptimized
-              priority
-              className="block h-auto max-h-[28rem] w-full rounded-lg object-contain"
-            />
-          </figure>
-        </FadeIn>
-      )}
-
       <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="max-w-3xl">
+          {project.image_url && (
+            <FadeIn className="mb-12">
+              {/* Fills the left column at its own shape, beside the facts panel — never
+                  cropped; a tall image stops at 26rem and is letterboxed. unoptimized
+                  serves the original file, so a large screenshot stays sharp. */}
+              <figure className="rounded-2xl border border-[color:var(--hairline)] bg-card p-4 md:p-5">
+                <Image
+                  src={project.image_url}
+                  alt={`${project.title} cover`}
+                  width={1200}
+                  height={675}
+                  unoptimized
+                  priority
+                  className="block h-auto max-h-[26rem] w-full rounded-lg object-contain"
+                />
+              </figure>
+            </FadeIn>
+          )}
+
           <div className="space-y-5 text-[15px] md:text-base text-foreground/90 leading-relaxed">
             {paragraphs.map((paragraph, i) => (
               <p key={i} className="whitespace-pre-line">
