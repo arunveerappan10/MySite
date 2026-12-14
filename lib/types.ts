@@ -78,7 +78,7 @@ export interface ProjectRow extends Orderable, Timestamped {
 }
 
 /** A personal or hackathon build — distinct from ProjectRow, the Work section's client
- * case studies. Rendered as a home-page card and at /projects/<slug>. */
+ * case studies. Rendered as a home-page showcase row and at /projects/<slug>. */
 export interface PersonalProjectRow extends Orderable, Timestamped {
   id: string;
   title: string;
@@ -86,7 +86,7 @@ export interface PersonalProjectRow extends Orderable, Timestamped {
   slug: string;
   project_type: ProjectType;
   date_label: string;
-  /** One line, shown on the card. */
+  /** One line, shown on the homepage. */
   summary: string;
   description: string;
   tech_stack: string[];
@@ -96,7 +96,7 @@ export interface PersonalProjectRow extends Orderable, Timestamped {
   /** e.g. "Team of 4 · Backend lead". */
   team_role: string | null;
   features: string[];
-  /** Cover image on the card and the project page. */
+  /** Cover image on the homepage row and the project page. */
   image_url: string | null;
   /** Gallery photos (media bucket URLs), opened full-screen from "View Photos". */
   photos: string[];

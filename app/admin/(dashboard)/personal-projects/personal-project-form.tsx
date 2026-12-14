@@ -231,7 +231,7 @@ export function PersonalProjectForm({ project }: { project?: PersonalProjectRow 
               <FormControl>
                 <Input {...field} placeholder="Triages ER patients from symptoms in under a minute" />
               </FormControl>
-              <FormDescription>Shown on the card. Up to 200 characters.</FormDescription>
+              <FormDescription>Shown on the homepage. Up to 200 characters.</FormDescription>
               <FormMessage />
             </FormItem>
           )}
@@ -263,7 +263,7 @@ export function PersonalProjectForm({ project }: { project?: PersonalProjectRow 
 
         <h2 className="pt-4 font-display text-xl">Hackathon details (optional)</h2>
         {optionalTextField("event_name", "Event name", "Smart India Hackathon 2026")}
-        {optionalTextField("result", "Result", "Winner", "Shown as a badge on the card, e.g. “Winner” or “Top 10 of 300 teams”.")}
+        {optionalTextField("result", "Result", "Winner", "Shown as a badge on the homepage and project page, e.g. “Winner” or “Top 10 of 300 teams”.")}
         {optionalTextField("team_role", "Team and your role", "Team of 4 · Backend lead")}
 
         <h2 className="pt-4 font-display text-xl">More (optional)</h2>
@@ -290,7 +290,7 @@ export function PersonalProjectForm({ project }: { project?: PersonalProjectRow 
                   label="Cover image"
                 />
               </FormControl>
-              <FormDescription>A screenshot or logo, shown on the card and the project page.</FormDescription>
+              <FormDescription>A screenshot, shown large on the homepage and the project page. Wide images (16:10) fit best.</FormDescription>
               <FormMessage />
             </FormItem>
           )}
