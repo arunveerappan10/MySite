@@ -6,6 +6,7 @@ export const STORAGE_BUCKETS = {
 export const SECTION_KEYS = [
   "about",
   "work",
+  "personal_projects",
   "experience",
   "skills",
   "recognition",
@@ -30,6 +31,21 @@ export const SECTION_PAGES: Partial<Record<SectionKey, string>> = {
  * still works from a page other than the home page. */
 export function sectionHref(key: SectionKey): string {
   return SECTION_PAGES[key] ?? `/#${key}`;
+}
+
+/** Kinds of personal project, stored in personal_projects.project_type. */
+export const PROJECT_TYPES = ["hackathon", "personal", "open_source"] as const;
+export type ProjectType = (typeof PROJECT_TYPES)[number];
+
+export const PROJECT_TYPE_LABELS: Record<ProjectType, string> = {
+  hackathon: "Hackathon",
+  personal: "Personal",
+  open_source: "Open source",
+};
+
+/** A personal project's own page. */
+export function personalProjectHref(slug: string): string {
+  return `/projects/${slug}`;
 }
 
 /** Mutable tuple (not `as const`) — Framer Motion's `Easing` type rejects readonly tuples. */

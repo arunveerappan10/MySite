@@ -36,9 +36,9 @@ so the page loads unstyled and non-interactive. Recovery is stop the server,
 
 ## Content collections
 
-Ten collections are reorderable, publishable lists with full CRUD: `certifications`,
-`education`, `experience`, `interests`, `projects`, `recognitions`, `skills`,
-`social-links`, `testimonials`, `volunteering`. Each has an identical folder shape — `page.tsx`,
+Eleven collections are reorderable, publishable lists with full CRUD: `certifications`,
+`education`, `experience`, `interests`, `personal-projects`, `projects`, `recognitions`,
+`skills`, `social-links`, `testimonials`, `volunteering`. Each has an identical folder shape — `page.tsx`,
 `actions.ts`, `loading.tsx`, a singular-named form and list component, `new/`, and
 `[id]/edit/`.
 
@@ -55,11 +55,14 @@ Adding a field to a collection means touching each layer that names it:
 | Validation | `lib/validations/<name>.ts` |
 | Reads | `lib/queries/<name>.ts` |
 | Admin CRUD | `app/admin/(dashboard)/<name>/` |
-| Public render | `components/site/sections/*-section.tsx`, or `components/site/volunteering/` |
+| Public render | `components/site/sections/*-section.tsx`, plus the own-page routes under `app/(site)/` |
 
 File names are not always derivable from the collection name — `skills/` holds
-`skill-group-form.tsx`, `projects` renders through `work-section.tsx`, and
-`volunteering` is stored in the `volunteering_entries` table. Look, don't
+`skill-group-form.tsx`, `projects` renders through `work-section.tsx`,
+`volunteering` is stored in the `volunteering_entries` table, and `personal-projects`
+(the Projects & Hackathons section, distinct from `projects`, which is Work) renders
+through `personal-projects-section.tsx` plus a page per project at
+`app/(site)/projects/[slug]/`. Look, don't
 guess.
 
 ## Server actions

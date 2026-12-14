@@ -1,11 +1,14 @@
 import type { MetadataRoute } from "next";
-import { SECTION_PAGES } from "@/lib/constants";
+import { SECTION_PAGES, personalProjectHref } from "@/lib/constants";
+import { getPersonalProjects } from "@/lib/queries/personal-projects";
 import { getSections } from "@/lib/queries/sections";
 import { getSettings } from "@/lib/queries/settings";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL!;
   const [settings, sections] = await Promise.all([getSettings(), getSections()]);
+  const projectsShown = sections.some((section) => section.key === "personal_projects");
+  const projects = projectsShown ? await getPersonalProjects() : [];
 
   return [
     {
@@ -21,5 +24,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ? [{ url: new URL(path, siteUrl).toString(), lastModified: new Date(section.updated_at), priority: 0.6 }]
         : [];
     }),
+    // Each published project's own page, while Projects & Hackathons is shown.
+    ...projects.map((project) => ({
+      url: new URL(personalProjectHref(project.slug), siteUrl).toString(),
+      lastModified: new Date(project.updated_at),
+      priority: 0.7,
+    })),
   ];
 }

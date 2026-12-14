@@ -2,7 +2,7 @@ import Image from "next/image";
 import { HeartHandshake, MapPin } from "lucide-react";
 import { FadeIn } from "@/components/motion/fade-in";
 import { CredentialLink } from "@/components/site/credential-link";
-import { PhotoGallery } from "@/components/site/volunteering/photo-gallery";
+import { PhotoGallery } from "@/components/site/photo-gallery";
 import type { VolunteeringEntryRow } from "@/lib/types";
 
 interface VolunteeringEntryProps {

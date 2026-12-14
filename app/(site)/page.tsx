@@ -6,6 +6,7 @@ import { EducationSection } from "@/components/site/sections/education-section";
 import { ExperienceSection } from "@/components/site/sections/experience-section";
 import { HeroSection } from "@/components/site/sections/hero-section";
 import { InterestsSection } from "@/components/site/sections/interests-section";
+import { PersonalProjectsSection } from "@/components/site/sections/personal-projects-section";
 import { RecognitionSection } from "@/components/site/sections/recognition-section";
 import { SkillsSection } from "@/components/site/sections/skills-section";
 import { TestimonialsSection } from "@/components/site/sections/testimonials-section";
@@ -15,6 +16,7 @@ import { getCertifications } from "@/lib/queries/certifications";
 import { getEducationEntries } from "@/lib/queries/education";
 import { getExperienceEntries } from "@/lib/queries/experience";
 import { getInterests } from "@/lib/queries/interests";
+import { getPersonalProjects } from "@/lib/queries/personal-projects";
 import { getProfile } from "@/lib/queries/profile";
 import { getProjects } from "@/lib/queries/projects";
 import { getRecognitions } from "@/lib/queries/recognitions";
@@ -31,6 +33,7 @@ export default async function HomePage() {
     settings,
     sections,
     projects,
+    personalProjects,
     experience,
     skillGroups,
     recognitions,
@@ -44,6 +47,7 @@ export default async function HomePage() {
     getSettings(),
     getSections(),
     getProjects(),
+    getPersonalProjects(),
     getExperienceEntries(),
     getSkillGroups(),
     getRecognitions(),
@@ -57,6 +61,9 @@ export default async function HomePage() {
   const renderers: Record<SectionKey, (section: SectionRow) => ReactNode> = {
     about: (section) => <AboutSection section={section} profile={profile} />,
     work: (section) => <WorkSection section={section} projects={projects} />,
+    personal_projects: (section) => (
+      <PersonalProjectsSection section={section} projects={personalProjects} />
+    ),
     experience: (section) => <ExperienceSection section={section} entries={experience} />,
     skills: (section) => <SkillsSection section={section} groups={skillGroups} />,
     recognition: (section) => (

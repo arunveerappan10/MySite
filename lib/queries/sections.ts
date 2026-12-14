@@ -41,6 +41,7 @@ export const getAllSectionsForAdmin = cache(async (): Promise<SectionRow[]> => {
  * render from the profile/settings singletons and are never empty. */
 const SECTION_SOURCE_TABLES = {
   work: "projects",
+  personal_projects: "personal_projects",
   experience: "experience_entries",
   skills: "skill_groups",
   recognition: "recognitions",

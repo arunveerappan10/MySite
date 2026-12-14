@@ -5,6 +5,7 @@ import { getEducationEntries } from "@/lib/queries/education";
 import { getUnreadEnquiryCount } from "@/lib/queries/enquiries";
 import { getExperienceEntries } from "@/lib/queries/experience";
 import { getInterests } from "@/lib/queries/interests";
+import { getPersonalProjects } from "@/lib/queries/personal-projects";
 import { getProjects } from "@/lib/queries/projects";
 import { getRecognitions } from "@/lib/queries/recognitions";
 import { getSkillGroups } from "@/lib/queries/skill-groups";
@@ -34,6 +35,7 @@ export default async function DashboardHomePage() {
   const [
     unreadEnquiries,
     projects,
+    personalProjects,
     experience,
     skillGroups,
     recognitions,
@@ -46,6 +48,7 @@ export default async function DashboardHomePage() {
   ] = await Promise.all([
     resultOf(getUnreadEnquiryCount),
     countOf(getProjects),
+    countOf(getPersonalProjects),
     countOf(getExperienceEntries),
     countOf(getSkillGroups),
     countOf(getRecognitions),
@@ -60,6 +63,7 @@ export default async function DashboardHomePage() {
   const overview = [
     { label: "Unread enquiries", count: unreadEnquiries },
     { label: "Projects", count: projects },
+    { label: "Personal projects", count: personalProjects },
     { label: "Experience", count: experience },
     { label: "Skill groups", count: skillGroups },
     { label: "Recognitions", count: recognitions },

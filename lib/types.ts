@@ -1,4 +1,4 @@
-import type { SectionKey } from "@/lib/constants";
+import type { ProjectType, SectionKey } from "@/lib/constants";
 
 /** Shared shape for jsonb `{label,value}[]` columns (hero stats, project metrics, experience highlights). */
 export interface KeyValue {
@@ -75,6 +75,35 @@ export interface ProjectRow extends Orderable, Timestamped {
   outcome: string;
   metrics: KeyValue[];
   image_url: string | null;
+}
+
+/** A personal or hackathon build — distinct from ProjectRow, the Work section's client
+ * case studies. Rendered as a home-page card and at /projects/<slug>. */
+export interface PersonalProjectRow extends Orderable, Timestamped {
+  id: string;
+  title: string;
+  /** URL name for /projects/<slug>; lowercase words joined by hyphens. */
+  slug: string;
+  project_type: ProjectType;
+  date_label: string;
+  /** One line, shown on the card. */
+  summary: string;
+  description: string;
+  tech_stack: string[];
+  event_name: string | null;
+  /** e.g. "Winner" or "Top 10 of 300 teams". */
+  result: string | null;
+  /** e.g. "Team of 4 · Backend lead". */
+  team_role: string | null;
+  features: string[];
+  /** Cover image on the card and the project page. */
+  image_url: string | null;
+  /** Gallery photos (media bucket URLs), opened full-screen from "View Photos". */
+  photos: string[];
+  github_url: string | null;
+  demo_url: string | null;
+  video_url: string | null;
+  submission_url: string | null;
 }
 
 export interface ExperienceEntryRow extends Orderable, Timestamped {
