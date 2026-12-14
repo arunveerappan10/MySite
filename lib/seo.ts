@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import type { ProfileRow, SettingsRow, SocialLinkRow } from "@/lib/types";
+import { getSiteUrl } from "@/lib/site-url";
 
 export function buildMetadata(settings: SettingsRow, profile: ProfileRow): Metadata {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL!;
+  const siteUrl = getSiteUrl();
   const { site_title: title, site_description: description, og_image_url: ogImage } = settings;
 
   return {
@@ -33,7 +34,7 @@ export function buildPersonJsonLd(
   settings: SettingsRow,
   socialLinks: SocialLinkRow[],
 ) {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL!;
+  const siteUrl = getSiteUrl();
 
   return {
     "@context": "https://schema.org",

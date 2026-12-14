@@ -3,6 +3,7 @@ import { AdminNotificationEmail } from "@/emails/admin-notification";
 import { VisitorAcknowledgmentEmail } from "@/emails/visitor-acknowledgment";
 import { logger } from "@/lib/logger";
 import { getResendClient } from "./resend";
+import { getSiteUrl } from "@/lib/site-url";
 
 interface SendContactEmailsInput {
   name: string;
@@ -34,7 +35,7 @@ function logSendResult(label: string, result: PromiseSettledResult<SendResult>) 
 export async function sendContactEmails({ name, email, message, fromName }: SendContactEmailsInput) {
   const resend = getResendClient();
   const from = process.env.RESEND_FROM_EMAIL!;
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL!;
+  const siteUrl = getSiteUrl();
 
   const [adminResult, visitorResult] = await Promise.allSettled([
     resend.emails.send({

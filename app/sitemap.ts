@@ -3,9 +3,10 @@ import { SECTION_PAGES, personalProjectHref } from "@/lib/constants";
 import { getPersonalProjects } from "@/lib/queries/personal-projects";
 import { getSections } from "@/lib/queries/sections";
 import { getSettings } from "@/lib/queries/settings";
+import { getSiteUrl } from "@/lib/site-url";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL!;
+  const siteUrl = getSiteUrl();
   const [settings, sections] = await Promise.all([getSettings(), getSections()]);
   const projectsShown = sections.some((section) => section.key === "personal_projects");
   const projects = projectsShown ? await getPersonalProjects() : [];

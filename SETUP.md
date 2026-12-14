@@ -108,8 +108,10 @@ in development without registering anything. Switch to real keys before going li
 1. Push this repo to GitHub (or GitLab/Bitbucket), then [import it into Vercel](https://vercel.com/new).
 2. In the project's **Settings → Environment Variables**, add every variable from
    `.env.local` (all of them — `NEXT_PUBLIC_*` ones are exposed to the browser by design,
-   the rest stay server-only). Set `NEXT_PUBLIC_SITE_URL` to the real deployed URL (e.g.
-   `https://yourdomain.com`), not `localhost`.
+   the rest stay server-only). Set `SITE_URL` to the real deployed URL (e.g.
+   `https://yourdomain.com`, no trailing slash), not `localhost`. It has no `NEXT_PUBLIC_`
+   prefix because only the server reads it, so it can be stored as a Secret. Older setups
+   that still have `NEXT_PUBLIC_SITE_URL` keep working; `SITE_URL` wins when both exist.
 3. **Region**: under **Settings → Functions**, pin the deployment region to whichever AWS
    region your Supabase project lives in (shown in the Supabase dashboard under
    **Project Settings → General**). Every page load makes several round trips to
