@@ -18,7 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...sections.flatMap((section) => {
       const path = SECTION_PAGES[section.key];
       return path
-        ? [{ url: `${siteUrl}${path}`, lastModified: new Date(section.updated_at), priority: 0.6 }]
+        ? [{ url: new URL(path, siteUrl).toString(), lastModified: new Date(section.updated_at), priority: 0.6 }]
         : [];
     }),
   ];
