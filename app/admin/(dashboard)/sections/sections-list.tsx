@@ -40,6 +40,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { SECTION_PAGES } from "@/lib/constants";
 import type { SectionItemCounts } from "@/lib/queries/sections";
 import type { SectionRow } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -182,6 +183,11 @@ function SortableRow({
           {section.nav_label && (
             <span className="rounded-full bg-secondary px-2 py-0.5 text-xs text-secondary-foreground">
               nav: {section.nav_label}
+            </span>
+          )}
+          {SECTION_PAGES[section.key] && (
+            <span className="rounded-full bg-secondary px-2 py-0.5 text-xs text-secondary-foreground">
+              own page: {SECTION_PAGES[section.key]}
             </span>
           )}
           {section.is_published && itemCount === 0 && (

@@ -142,7 +142,9 @@ export function InterestForm({ interest }: { interest?: InterestRow }) {
               </FormControl>
               <FormDescription>
                 Shown as a button inside this interest&rsquo;s dialog &mdash; a profile, a page, an
-                album. https:// is added for you.
+                album. https:// is added for you. A page on this site, such as
+                &ldquo;/volunteering&rdquo;, makes the tile open that page directly when there are
+                no detail rows.
               </FormDescription>
               <FormMessage />
             </FormItem>

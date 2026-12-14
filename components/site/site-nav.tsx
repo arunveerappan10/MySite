@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { SECTION_PAGES, sectionHref } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import type { ProfileRow, SectionRow, SettingsRow } from "@/lib/types";
 
@@ -23,13 +26,16 @@ export function SiteNav({ sections, settings, profile }: SiteNavProps) {
     .filter((s) => s.is_published && s.nav_label)
     .sort((a, b) => a.position - b.position);
   const { first, rest } = splitCompactName(profile.full_name);
-  const [active, setActive] = useState<string>(navItems[0]?.key ?? "");
+  const pathname = usePathname();
+  const [scrolledTo, setScrolledTo] = useState<string>(navItems[0]?.key ?? "");
+  // On a section's own page that section is current; on the home page, whichever is in view.
+  const active = navItems.find((item) => SECTION_PAGES[item.key] === pathname)?.key ?? scrolledTo;
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
+          if (entry.isIntersecting) setScrolledTo(entry.target.id);
         });
       },
       { rootMargin: "-40% 0px -55% 0px" },
@@ -39,26 +45,28 @@ export function SiteNav({ sections, settings, profile }: SiteNavProps) {
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
-    // Section ids are static for the lifetime of the page — safe to run once on mount.
+    // The nav lives in the layout and survives client navigation, so re-observe whenever
+    // the route changes — arriving on the home page from /volunteering must find the
+    // section elements that page renders. navItems is derived from props fixed per request.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-40 backdrop-blur-md bg-background/80 border-b border-[color:var(--hairline)]">
       <div className="mx-auto max-w-6xl px-4 md:px-10 h-14 flex items-center gap-4 md:gap-6">
-        <a href="#top" className="font-display text-lg md:text-xl tracking-tight shrink-0">
+        <Link href="/#top" className="font-display text-lg md:text-xl tracking-tight shrink-0">
           {first}
           {rest && <span className="hidden sm:inline"> {rest}</span>}
           <span className="text-primary">.</span>
-        </a>
+        </Link>
         <nav
           aria-label="Section navigation"
           className="ml-auto flex items-center gap-5 md:gap-8 text-sm overflow-x-auto no-scrollbar min-w-0"
         >
           {navItems.map((item) => (
-            <a
+            <Link
               key={item.key}
-              href={`#${item.key}`}
+              href={sectionHref(item.key)}
               className={cn(
                 "shine-on-hover group relative inline-block shrink-0 px-1 py-1 rounded-md transition-colors",
                 active === item.key
@@ -76,7 +84,7 @@ export function SiteNav({ sections, settings, profile }: SiteNavProps) {
                   active === item.key ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
                 )}
               />
-            </a>
+            </Link>
           ))}
         </nav>
         <a

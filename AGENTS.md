@@ -2,7 +2,9 @@
 
 A CMS-backed portfolio: every piece of public content lives in Supabase and is edited
 through `/admin`, so content changes never require a code change. The public site is a
-single page at `app/(site)/page.tsx` composed of section components.
+single page at `app/(site)/page.tsx` composed of section components, except for sections
+listed in `SECTION_PAGES` (`lib/constants.ts`), which get their own page — volunteering
+lives at `app/(site)/volunteering/`.
 
 Next.js 15.5 (App Router) · React 19 · TypeScript · Tailwind v4 · shadcn/ui · Supabase ·
 React Hook Form + Zod · Resend · Cloudflare Turnstile.
@@ -53,7 +55,7 @@ Adding a field to a collection means touching each layer that names it:
 | Validation | `lib/validations/<name>.ts` |
 | Reads | `lib/queries/<name>.ts` |
 | Admin CRUD | `app/admin/(dashboard)/<name>/` |
-| Public render | `components/site/sections/*-section.tsx` |
+| Public render | `components/site/sections/*-section.tsx`, or `components/site/volunteering/` |
 
 File names are not always derivable from the collection name — `skills/` holds
 `skill-group-form.tsx`, `projects` renders through `work-section.tsx`, and

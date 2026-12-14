@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { FadeIn } from "@/components/motion/fade-in";
@@ -16,11 +17,13 @@ import {
 import { MOTION_EASE } from "@/lib/constants";
 import { getIcon } from "@/lib/icon-map";
 import type { InterestRow } from "@/lib/types";
+import { isSitePath } from "@/lib/utils";
 
 const ROW_TRANSITION = { duration: 0.55, ease: MOTION_EASE };
 
-/** An interest tile. Tiles with a link or detail rows open a dialog holding them —
- * chess links out to a profile, volunteering lists the events attended. Tiles with
+/** An interest tile. A tile linking to a page on this site with no detail rows goes
+ * straight to that page — volunteering opens /volunteering. Other tiles with a link or
+ * detail rows open a dialog holding them — chess links out to a profile. Tiles with
  * neither stay inert rather than opening an empty dialog.
  *
  * Openable tiles carry a persistent prompt rather than a corner badge — hover-only
@@ -30,6 +33,7 @@ export function InterestCard({ interest, index }: { interest: InterestRow; index
   const Icon = getIcon(interest.icon);
   const details = interest.details ?? [];
   const isInteractive = Boolean(interest.link_url) || details.length > 0;
+  const sitePath = interest.link_url && isSitePath(interest.link_url) ? interest.link_url : null;
   // Admin-authored, so rendered as typed — no uppercase transform.
   const cueLabel = interest.cue_label ?? "View details";
 
@@ -68,6 +72,19 @@ export function InterestCard({ interest, index }: { interest: InterestRow; index
     return (
       <FadeIn delay={index * 0.14} className={cardClass}>
         {face}
+      </FadeIn>
+    );
+  }
+
+  if (sitePath && details.length === 0) {
+    return (
+      <FadeIn delay={index * 0.14} className={cardClass}>
+        {face}
+        <Link
+          href={sitePath}
+          className="absolute inset-0 z-10 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          aria-label={`${interest.label} — ${cueLabel}`}
+        />
       </FadeIn>
     );
   }
@@ -157,8 +174,7 @@ export function InterestCard({ interest, index }: { interest: InterestRow; index
             >
               <a
                 href={interest.link_url}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...(!sitePath && { target: "_blank", rel: "noopener noreferrer" })}
                 className="group/cta inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[color:var(--hairline)] bg-background px-6 py-4 text-sm font-medium transition-all duration-500 hover:border-primary hover:bg-primary hover:text-primary-foreground hover:shadow-[0_20px_50px_-25px_var(--primary)]"
               >
                 {interest.link_label ?? "Open link"}

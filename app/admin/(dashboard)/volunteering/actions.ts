@@ -21,6 +21,21 @@ async function removeImageIfReplaced(
   if (path) await supabase.storage.from(STORAGE_BUCKETS.media).remove([path]);
 }
 
+/** Deletes gallery photos that are no longer in the list — removed in the form, or every
+ * photo when the entry itself is deleted. */
+async function removeDroppedPhotos(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  oldUrls: string[],
+  newUrls: string[],
+) {
+  const kept = new Set(newUrls);
+  const paths = oldUrls
+    .filter((url) => !kept.has(url))
+    .map((url) => extractStoragePath(url, STORAGE_BUCKETS.media))
+    .filter((path): path is string => path !== null);
+  if (paths.length > 0) await supabase.storage.from(STORAGE_BUCKETS.media).remove(paths);
+}
+
 /** Proof can be an uploaded file in either bucket, or an external link with nothing to
  * clean up — parseStorageUrl tells the two apart. */
 async function removeProofIfReplaced(
@@ -69,6 +84,7 @@ export async function updateVolunteeringEntry(
   input: VolunteeringEntryInput,
   previousImageUrl: string | null,
   previousProofUrl: string | null,
+  previousPhotos: string[],
 ) {
   await requireAdmin();
 
@@ -87,6 +103,7 @@ export async function updateVolunteeringEntry(
 
   await removeImageIfReplaced(supabase, previousImageUrl, parsed.data.image_url);
   await removeProofIfReplaced(supabase, previousProofUrl, parsed.data.proof_url);
+  await removeDroppedPhotos(supabase, previousPhotos, parsed.data.photos);
 
   revalidatePath("/");
   revalidatePath("/admin/volunteering");
@@ -99,7 +116,7 @@ export async function deleteVolunteeringEntry(id: string) {
   const supabase = await createClient();
   const { data: existing } = await supabase
     .from("volunteering_entries")
-    .select("image_url, proof_url")
+    .select("image_url, proof_url, photos")
     .eq("id", id)
     .maybeSingle();
   const { error } = await supabase.from("volunteering_entries").delete().eq("id", id);
@@ -111,6 +128,7 @@ export async function deleteVolunteeringEntry(id: string) {
 
   await removeImageIfReplaced(supabase, existing?.image_url ?? null, null);
   await removeProofIfReplaced(supabase, existing?.proof_url ?? null, null);
+  await removeDroppedPhotos(supabase, (existing?.photos as string[] | undefined) ?? [], []);
 
   revalidatePath("/");
   revalidatePath("/admin/volunteering");

@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { KeyValueArrayEditor } from "@/components/admin/array-field-editor";
 import { ImageUploadField } from "@/components/admin/image-upload-field";
+import { PhotoGalleryField } from "@/components/admin/photo-gallery-field";
 import { ProofUploadField } from "@/components/admin/proof-upload-field";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,6 +23,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import type { VolunteeringEntryRow } from "@/lib/types";
 import {
+  MAX_VOLUNTEERING_PHOTOS,
   volunteeringEntrySchema,
   type VolunteeringEntryInput,
 } from "@/lib/validations/volunteering";
@@ -43,6 +45,7 @@ export function VolunteeringForm({ entry }: { entry?: VolunteeringEntryRow }) {
       location: entry?.location ?? null,
       highlights: entry?.highlights ?? [],
       image_url: entry?.image_url ?? null,
+      photos: entry?.photos ?? [],
       proof_url: entry?.proof_url ?? null,
       link_url: entry?.link_url ?? null,
     },
@@ -50,7 +53,13 @@ export function VolunteeringForm({ entry }: { entry?: VolunteeringEntryRow }) {
 
   async function onSubmit(data: VolunteeringEntryInput) {
     const result = isEditing
-      ? await updateVolunteeringEntry(recordId, data, entry.image_url, entry.proof_url)
+      ? await updateVolunteeringEntry(
+          recordId,
+          data,
+          entry.image_url,
+          entry.proof_url,
+          entry.photos,
+        )
       : await createVolunteeringEntry(recordId, data);
 
     if (result.error) {
@@ -69,7 +78,7 @@ export function VolunteeringForm({ entry }: { entry?: VolunteeringEntryRow }) {
           name="image_url"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Photo (optional)</FormLabel>
+              <FormLabel>Cover image or logo (optional)</FormLabel>
               <FormControl>
                 <ImageUploadField
                   value={field.value}
@@ -78,7 +87,9 @@ export function VolunteeringForm({ entry }: { entry?: VolunteeringEntryRow }) {
                   recordId={recordId}
                 />
               </FormControl>
-              <FormDescription>An event photo or the organisation&rsquo;s logo.</FormDescription>
+              <FormDescription>
+                One image shown beside the entry. Event photos go in Photos, below.
+              </FormDescription>
               <FormMessage />
             </FormItem>
           )}
@@ -183,6 +194,29 @@ export function VolunteeringForm({ entry }: { entry?: VolunteeringEntryRow }) {
             <p className="mt-2 text-sm text-destructive">{form.formState.errors.highlights.message}</p>
           )}
         </div>
+        <FormField
+          control={form.control}
+          name="photos"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Photos (optional)</FormLabel>
+              <FormControl>
+                <PhotoGalleryField
+                  value={field.value}
+                  onChange={field.onChange}
+                  collection="volunteering"
+                  recordId={recordId}
+                  maxPhotos={MAX_VOLUNTEERING_PHOTOS}
+                />
+              </FormControl>
+              <FormDescription>
+                Adds a &ldquo;Photos&rdquo; button to the entry, opening them full-screen in this
+                order. Pick several at once; up to 5MB each.
+              </FormDescription>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
         <FormField
           control={form.control}
           name="link_url"

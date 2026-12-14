@@ -140,7 +140,10 @@ export interface VolunteeringEntryRow extends Orderable, Timestamped {
   location: string | null;
   /** Impact figures, e.g. { label: "Hours", value: "40+" }. Up to 4. */
   highlights: KeyValue[];
+  /** Cover image or organisation logo, shown beside the entry. */
   image_url: string | null;
+  /** Gallery photos (media bucket URLs), opened full-screen from the entry's Photos button. */
+  photos: string[];
   /** Uploaded proof file (documents/media bucket) or an external link. */
   proof_url: string | null;
   /** The organisation's or event's own page. */

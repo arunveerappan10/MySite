@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { FileDown, Mail, MapPin, Phone } from "lucide-react";
+import { sectionHref } from "@/lib/constants";
 import type { ProfileRow, SectionRow, SettingsRow } from "@/lib/types";
 
 interface SiteFooterProps {
@@ -33,12 +35,12 @@ export function SiteFooter({ sections, settings, profile }: SiteFooterProps) {
             <ul className="space-y-2 text-sm">
               {navItems.map((item) => (
                 <li key={item.key}>
-                  <a
-                    href={`#${item.key}`}
+                  <Link
+                    href={sectionHref(item.key)}
                     className="text-foreground/80 hover:text-primary transition-colors"
                   >
                     {item.nav_label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

@@ -8,8 +8,8 @@ import { Button } from "@/components/ui/button";
 import { STORAGE_BUCKETS } from "@/lib/constants";
 import { createClient } from "@/lib/supabase/client";
 
-const MAX_BYTES = 5 * 1024 * 1024;
-const ALLOWED_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif", "image/svg+xml"];
+export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+export const ALLOWED_IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif", "image/svg+xml"];
 
 interface ImageUploadFieldProps {
   value: string | null;
@@ -35,11 +35,11 @@ export function ImageUploadField({
     event.target.value = "";
     if (!file) return;
 
-    if (!ALLOWED_TYPES.includes(file.type)) {
+    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
       toast.error("Unsupported file type. Use PNG, JPEG, WebP, GIF, or SVG.");
       return;
     }
-    if (file.size > MAX_BYTES) {
+    if (file.size > MAX_IMAGE_BYTES) {
       toast.error("File is too large. Max 5MB.");
       return;
     }
@@ -88,7 +88,7 @@ export function ImageUploadField({
       <input
         ref={inputRef}
         type="file"
-        accept={ALLOWED_TYPES.join(",")}
+        accept={ALLOWED_IMAGE_TYPES.join(",")}
         className="hidden"
         onChange={handleFileChange}
       />

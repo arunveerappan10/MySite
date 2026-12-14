@@ -47,3 +47,15 @@ export function optionalTextSchema(max: number) {
 }
 
 export const positionSchema = z.number().int().min(0);
+
+const SITE_PATH = /^\/(?!\/)[A-Za-z0-9\-._~/#?=&%]*$/;
+
+/**
+ * Optional link that may also point at a page on this site. "/volunteering" is kept as a
+ * site path; anything else goes through optionalUrlSchema's rules (blank to null, https://
+ * added to a scheme-less paste, http(s) only).
+ */
+export const optionalLinkSchema = z.union(
+  [z.string().trim().max(MAX_URL_LENGTH).regex(SITE_PATH), optionalUrlSchema],
+  { error: "Enter a web address, or a page on this site such as /volunteering" },
+);
