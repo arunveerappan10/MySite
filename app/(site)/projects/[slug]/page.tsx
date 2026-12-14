@@ -100,10 +100,10 @@ export default async function PersonalProjectPage({ params }: PageProps) {
 
       {project.image_url && (
         <FadeIn className="mt-12">
-          {/* Medium and at its own shape — never cropped, never stretched past its real
-              pixels. Covers range from wide logos to full screenshots, so no fixed frame
-              fits them all. unoptimized keeps the intrinsic size the browser lays out from. */}
-          <figure className="inline-block max-w-full rounded-2xl border border-[color:var(--hairline)] bg-card p-4 md:p-5">
+          {/* Fills a frame up to 56rem wide at its own shape — never cropped. A tall image
+              stops at 28rem and is letterboxed rather than cut. unoptimized serves the
+              original file, so a large screenshot stays sharp at this size. */}
+          <figure className="w-full max-w-4xl rounded-2xl border border-[color:var(--hairline)] bg-card p-4 md:p-5">
             <Image
               src={project.image_url}
               alt={`${project.title} cover`}
@@ -111,7 +111,7 @@ export default async function PersonalProjectPage({ params }: PageProps) {
               height={675}
               unoptimized
               priority
-              className="block h-auto w-auto max-h-80 max-w-full md:max-w-2xl rounded-lg"
+              className="block h-auto max-h-[28rem] w-full rounded-lg object-contain"
             />
           </figure>
         </FadeIn>
