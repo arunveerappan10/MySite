@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle2, Trophy } from "lucide-react";
@@ -97,25 +96,6 @@ export default async function PersonalProjectPage({ params }: PageProps) {
         </h1>
         <p className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed">{project.summary}</p>
       </FadeIn>
-
-      {project.image_url && (
-        <FadeIn className="mt-12">
-          {/* Shown at its own size and shape — never cropped, never stretched past its real
-              pixels. Covers range from wide logos to full screenshots, so no fixed frame
-              fits them all. unoptimized keeps the intrinsic size the browser lays out from. */}
-          <figure className="inline-block max-w-full rounded-2xl border border-[color:var(--hairline)] bg-card p-4 md:p-6">
-            <Image
-              src={project.image_url}
-              alt={`${project.title} cover`}
-              width={1600}
-              height={900}
-              unoptimized
-              priority
-              className="block h-auto w-auto max-w-full max-h-[28rem] rounded-lg"
-            />
-          </figure>
-        </FadeIn>
-      )}
 
       <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="max-w-3xl">

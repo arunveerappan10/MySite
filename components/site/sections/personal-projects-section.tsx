@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Trophy } from "lucide-react";
 import { FadeIn } from "@/components/motion/fade-in";
@@ -14,8 +15,8 @@ interface PersonalProjectsSectionProps {
 }
 
 /** Projects & Hackathons as an editorial index: one hairline-separated row per project,
- * a large number and its facts on the left, the story and links on the right. No images
- * here — the cover belongs to the project's own page. Every row leads to that page. */
+ * a large number, a small cover and the facts on the left, the story and links on the
+ * right. Every row leads to the project's own page, which carries no image. */
 export function PersonalProjectsSection({ section, projects }: PersonalProjectsSectionProps) {
   if (projects.length === 0) return null;
 
@@ -50,6 +51,24 @@ function ProjectRow({ project, index }: { project: PersonalProjectRow; index: nu
         <div className="font-display text-5xl md:text-6xl leading-none text-muted-foreground/40 transition-colors duration-500 group-hover:text-primary">
           {String(index + 1).padStart(2, "0")}
         </div>
+        {project.image_url && (
+          <Link
+            href={href}
+            tabIndex={-1}
+            aria-hidden
+            className="mt-6 inline-flex max-w-full rounded-xl border border-[color:var(--hairline)] bg-card p-3 transition-colors duration-500 group-hover:border-primary/40"
+          >
+            {/* Small, at its own shape: covers range from wide logos to screenshots, so the
+                box fits the image rather than cropping it to a fixed frame. */}
+            <Image
+              src={project.image_url}
+              alt=""
+              width={384}
+              height={216}
+              className="block h-auto w-auto max-h-28 max-w-full rounded-md"
+            />
+          </Link>
+        )}
         <div className="mt-6 font-mono-tight text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
           {PROJECT_TYPE_LABELS[project.project_type]} · {project.date_label}
         </div>

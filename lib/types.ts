@@ -96,7 +96,7 @@ export interface PersonalProjectRow extends Orderable, Timestamped {
   /** e.g. "Team of 4 · Backend lead". */
   team_role: string | null;
   features: string[];
-  /** Cover image on the project's own page (not on the home page). */
+  /** Small cover on the home-page row (not on the project's own page). */
   image_url: string | null;
   /** Gallery photos (media bucket URLs), opened full-screen from "View Photos". */
   photos: string[];
