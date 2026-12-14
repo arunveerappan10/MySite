@@ -290,7 +290,7 @@ export function PersonalProjectForm({ project }: { project?: PersonalProjectRow 
                   label="Cover image"
                 />
               </FormControl>
-              <FormDescription>A screenshot, shown large on the homepage and the project page. Wide images (16:10) fit best.</FormDescription>
+              <FormDescription>A screenshot or logo, shown on the project&rsquo;s page at its own size and shape. Not shown on the homepage.</FormDescription>
               <FormMessage />
             </FormItem>
           )}
