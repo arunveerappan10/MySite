@@ -6,6 +6,7 @@ import { getUnreadEnquiryCount } from "@/lib/queries/enquiries";
 import { getExperienceEntries } from "@/lib/queries/experience";
 import { getInterests } from "@/lib/queries/interests";
 import { getPersonalProjects } from "@/lib/queries/personal-projects";
+import { getPendingPhotoRequestCount } from "@/lib/queries/photo-access";
 import { getProjects } from "@/lib/queries/projects";
 import { getRecognitions } from "@/lib/queries/recognitions";
 import { getSkillGroups } from "@/lib/queries/skill-groups";
@@ -34,6 +35,7 @@ async function resultOf(query: () => Promise<number>) {
 export default async function DashboardHomePage() {
   const [
     unreadEnquiries,
+    pendingPhotoRequests,
     projects,
     personalProjects,
     experience,
@@ -47,6 +49,7 @@ export default async function DashboardHomePage() {
     socialLinks,
   ] = await Promise.all([
     resultOf(getUnreadEnquiryCount),
+    resultOf(getPendingPhotoRequestCount),
     countOf(getProjects),
     countOf(getPersonalProjects),
     countOf(getExperienceEntries),
@@ -62,6 +65,7 @@ export default async function DashboardHomePage() {
 
   const overview = [
     { label: "Unread enquiries", count: unreadEnquiries },
+    { label: "Photo requests waiting", count: pendingPhotoRequests },
     { label: "Projects", count: projects },
     { label: "Personal projects", count: personalProjects },
     { label: "Experience", count: experience },
@@ -98,6 +102,9 @@ export default async function DashboardHomePage() {
       <div className="flex flex-wrap gap-3">
         <Link href="/admin/enquiries" className="text-sm text-primary hover:underline">
           Review enquiries →
+        </Link>
+        <Link href="/admin/photo-access" className="text-sm text-primary hover:underline">
+          Review photo requests →
         </Link>
         <Link href="/admin/profile" className="text-sm text-primary hover:underline">
           Edit Hero / About / Contact copy →

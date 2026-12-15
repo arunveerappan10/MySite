@@ -45,7 +45,9 @@ export function TurnstileWidget({ onVerify }: { onVerify: (token: string | null)
         src="https://challenges.cloudflare.com/turnstile/v0/api.js"
         async
         defer
-        onLoad={() => setScriptReady(true)}
+        // onReady, not onLoad: onLoad fires only the first time the script loads, so a
+        // widget mounted again later (the photo access dialog, reopened) would never render.
+        onReady={() => setScriptReady(true)}
       />
       <div ref={containerRef} />
     </>

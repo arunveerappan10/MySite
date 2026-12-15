@@ -41,6 +41,7 @@ export const personalProjectSchema = z.object({
   features: z.array(z.string().trim().min(1, "Remove empty rows").max(300)).max(10, "Up to 10 features"),
   image_url: z.string().url().nullable(),
   photos: z.array(z.string().url()).max(MAX_PROJECT_PHOTOS, `Up to ${MAX_PROJECT_PHOTOS} photos`),
+  photos_locked: z.boolean(),
   github_url: optionalUrlSchema,
   demo_url: optionalUrlSchema,
   video_url: optionalUrlSchema,

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -20,6 +21,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { PROJECT_TYPE_LABELS, PROJECT_TYPES } from "@/lib/constants";
 import type { PersonalProjectRow } from "@/lib/types";
@@ -58,6 +60,7 @@ export function PersonalProjectForm({ project }: { project?: PersonalProjectRow 
       features: project?.features ?? [],
       image_url: project?.image_url ?? null,
       photos: project?.photos ?? [],
+      photos_locked: project?.photos_locked ?? false,
       github_url: project?.github_url ?? null,
       demo_url: project?.demo_url ?? null,
       video_url: project?.video_url ?? null,
@@ -315,6 +318,28 @@ export function PersonalProjectForm({ project }: { project?: PersonalProjectRow 
                 full-screen in this order.
               </FormDescription>
               <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="photos_locked"
+          render={({ field }) => (
+            <FormItem className="flex flex-row items-start justify-between gap-4 rounded-lg border border-border p-4">
+              <div className="space-y-1">
+                <FormLabel>Lock photos</FormLabel>
+                <FormDescription>
+                  Visitors then need an access code from you to open the photos; the rest of
+                  the project stays public. Approve requests and issue codes under{" "}
+                  <Link href="/admin/photo-access" className="underline underline-offset-2">
+                    Photo access
+                  </Link>
+                  .
+                </FormDescription>
+              </div>
+              <FormControl>
+                <Switch checked={field.value} onCheckedChange={field.onChange} />
+              </FormControl>
             </FormItem>
           )}
         />

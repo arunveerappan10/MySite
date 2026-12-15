@@ -13,6 +13,7 @@ export const volunteeringEntrySchema = z.object({
   highlights: z.array(keyValueSchema).max(4, "Up to 4 impact figures"),
   image_url: z.string().url().nullable(),
   photos: z.array(z.string().url()).max(MAX_VOLUNTEERING_PHOTOS, `Up to ${MAX_VOLUNTEERING_PHOTOS} photos`),
+  photos_locked: z.boolean(),
   proof_url: optionalUrlSchema,
   link_url: optionalUrlSchema,
 });

@@ -7,6 +7,7 @@ import {
   HeartHandshake,
   History,
   Inbox,
+  KeyRound,
   LayoutDashboard,
   ListOrdered,
   Rocket,
@@ -20,6 +21,7 @@ import {
 export const ADMIN_NAV_ITEMS = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/enquiries", label: "Enquiries", icon: Inbox },
+  { href: "/admin/photo-access", label: "Photo access", icon: KeyRound },
   { href: "/admin/profile", label: "Profile", icon: User },
   { href: "/admin/settings", label: "Settings", icon: Settings },
   { href: "/admin/sections", label: "Sections", icon: ListOrdered },

@@ -31,7 +31,9 @@ Every piece of public content is editable without touching code: Hero/About/Cont
 copy, site-wide settings, section order and labels, and full create/edit/publish/delete/
 reorder CRUD for Projects, Personal projects, Experience, Skills, Testimonials, Recognitions,
 Certifications, Education, Volunteering, Interests, and Social Links — each with image upload. A
-contact-form inbox (`/admin/enquiries`) tracks submissions with read/archived status.
+contact-form inbox (`/admin/enquiries`) tracks submissions with read/archived status. Photo
+galleries can be locked per entry; visitors then request access, and `/admin/photo-access`
+approves them and issues per-person access codes that can be revoked at any time.
 
 ## Scripts
 

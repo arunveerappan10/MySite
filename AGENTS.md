@@ -42,9 +42,10 @@ Eleven collections are reorderable, publishable lists with full CRUD: `certifica
 `actions.ts`, `loading.tsx`, a singular-named form and list component, `new/`, and
 `[id]/edit/`.
 
-The other four admin areas are not collections: `profile` and `settings` are
-edit-in-place singletons, `sections` edits section headings, and `enquiries` is a
-read-only contact inbox.
+The other five admin areas are not collections: `profile` and `settings` are
+edit-in-place singletons, `sections` edits section headings, `enquiries` is a
+read-only contact inbox, and `photo-access` approves visitors' requests to open locked
+photo galleries and issues their access codes.
 
 Adding a field to a collection means touching each layer that names it:
 
@@ -79,7 +80,17 @@ Every mutation in `app/admin/(dashboard)/*/actions.ts` follows the same order:
 ## Storage
 
 Two public-read, admin-write buckets: `media` for images (5MB) and `documents` for PDFs
-(10MB). Each whitelists its own MIME types, so route uploads by file type. When a file is
+(10MB). Each whitelists its own MIME types, so route uploads by file type.
+
+Gallery photos (`photos` on volunteering entries and personal projects) go to a third
+bucket, `private-photos`, which has no public read. Rows still store each photo's
+`/object/public/` address as its identifier, but that address serves nothing: the page
+carries only a photo count, and `loadGallery` (`components/site/photo-gallery-actions.ts`)
+returns short-lived signed URLs when a gallery is opened — for a `photos_locked` gallery,
+only to the signed-in admin or a visitor whose cookie holds a live code from
+`photo_access_codes`. Codes are stored as SHA-256 hashes; `lib/photo-access.ts` checks
+them with the service-role key. Photos uploaded before this bucket existed may still be
+in `media` until moved from `/admin/photo-access`. When a file is
 replaced or its row deleted, remove the old object — `lib/storage-utils.ts` has helpers for
 turning a public URL back into a bucket and path.
 

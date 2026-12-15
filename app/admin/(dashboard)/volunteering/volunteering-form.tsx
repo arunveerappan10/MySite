@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -20,6 +21,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import type { VolunteeringEntryRow } from "@/lib/types";
 import {
@@ -46,6 +48,7 @@ export function VolunteeringForm({ entry }: { entry?: VolunteeringEntryRow }) {
       highlights: entry?.highlights ?? [],
       image_url: entry?.image_url ?? null,
       photos: entry?.photos ?? [],
+      photos_locked: entry?.photos_locked ?? false,
       proof_url: entry?.proof_url ?? null,
       link_url: entry?.link_url ?? null,
     },
@@ -214,6 +217,28 @@ export function VolunteeringForm({ entry }: { entry?: VolunteeringEntryRow }) {
                 order. Pick several at once; up to 5MB each.
               </FormDescription>
               <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="photos_locked"
+          render={({ field }) => (
+            <FormItem className="flex flex-row items-start justify-between gap-4 rounded-lg border border-border p-4">
+              <div className="space-y-1">
+                <FormLabel>Lock photos</FormLabel>
+                <FormDescription>
+                  Visitors then need an access code from you to open the photos; the rest of
+                  the entry stays public. Approve requests and issue codes under{" "}
+                  <Link href="/admin/photo-access" className="underline underline-offset-2">
+                    Photo access
+                  </Link>
+                  .
+                </FormDescription>
+              </div>
+              <FormControl>
+                <Switch checked={field.value} onCheckedChange={field.onChange} />
+              </FormControl>
             </FormItem>
           )}
         />

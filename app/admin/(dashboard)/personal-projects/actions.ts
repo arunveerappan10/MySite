@@ -3,8 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth/require-admin";
 import { logger } from "@/lib/logger";
-import { STORAGE_BUCKETS } from "@/lib/constants";
-import { extractStoragePath } from "@/lib/storage-utils";
+import { groupStoragePaths } from "@/lib/storage-utils";
 import { createClient } from "@/lib/supabase/server";
 import {
   personalProjectSchema,
@@ -14,19 +13,21 @@ import {
 const UNIQUE_VIOLATION = "23505";
 const SLUG_TAKEN = "Another project already uses this page address. Change the URL name.";
 
-/** Deletes media-bucket images that are no longer referenced — a replaced cover, photos
- * removed in the form, or everything when the project itself is deleted. */
+/** Deletes images that are no longer referenced — a replaced cover, photos removed in the
+ * form, or everything when the project itself is deleted. The cover is in media; photos
+ * are in private-photos, or in media if uploaded before that bucket existed. */
 async function removeDroppedImages(
   supabase: Awaited<ReturnType<typeof createClient>>,
   oldUrls: (string | null)[],
   newUrls: (string | null)[],
 ) {
   const kept = new Set(newUrls);
-  const paths = oldUrls
-    .filter((url): url is string => url !== null && !kept.has(url))
-    .map((url) => extractStoragePath(url, STORAGE_BUCKETS.media))
-    .filter((path): path is string => path !== null);
-  if (paths.length > 0) await supabase.storage.from(STORAGE_BUCKETS.media).remove(paths);
+  const dropped = groupStoragePaths(
+    oldUrls.filter((url): url is string => url !== null && !kept.has(url)),
+  );
+  for (const [bucket, paths] of dropped) {
+    await supabase.storage.from(bucket).remove(paths);
+  }
 }
 
 function revalidateProjectPages() {

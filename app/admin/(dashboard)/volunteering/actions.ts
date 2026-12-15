@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth/require-admin";
 import { logger } from "@/lib/logger";
 import { STORAGE_BUCKETS } from "@/lib/constants";
-import { extractStoragePath, parseStorageUrl } from "@/lib/storage-utils";
+import { extractStoragePath, groupStoragePaths, parseStorageUrl } from "@/lib/storage-utils";
 import { createClient } from "@/lib/supabase/server";
 import {
   volunteeringEntrySchema,
@@ -22,18 +22,18 @@ async function removeImageIfReplaced(
 }
 
 /** Deletes gallery photos that are no longer in the list — removed in the form, or every
- * photo when the entry itself is deleted. */
+ * photo when the entry itself is deleted. They are in private-photos, or in media if
+ * uploaded before that bucket existed. */
 async function removeDroppedPhotos(
   supabase: Awaited<ReturnType<typeof createClient>>,
   oldUrls: string[],
   newUrls: string[],
 ) {
   const kept = new Set(newUrls);
-  const paths = oldUrls
-    .filter((url) => !kept.has(url))
-    .map((url) => extractStoragePath(url, STORAGE_BUCKETS.media))
-    .filter((path): path is string => path !== null);
-  if (paths.length > 0) await supabase.storage.from(STORAGE_BUCKETS.media).remove(paths);
+  const dropped = groupStoragePaths(oldUrls.filter((url) => !kept.has(url)));
+  for (const [bucket, paths] of dropped) {
+    await supabase.storage.from(bucket).remove(paths);
+  }
 }
 
 /** Proof can be an uploaded file in either bucket, or an external link with nothing to

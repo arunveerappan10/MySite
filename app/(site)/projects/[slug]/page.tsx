@@ -177,7 +177,13 @@ export default async function PersonalProjectPage({ params }: PageProps) {
 
           {(links.length > 0 || photos.length > 0) && (
             <div className="flex flex-col items-start gap-3 border-t border-[color:var(--hairline)] pt-6">
-              <PhotoGallery photos={photos} title={project.title} />
+              <PhotoGallery
+                source="project"
+                id={project.id}
+                count={photos.length}
+                locked={project.photos_locked}
+                title={project.title}
+              />
               {links.map((link) => (
                 <CredentialLink key={link.label} href={link.href} label={link.label} ariaLabel={link.aria} />
               ))}

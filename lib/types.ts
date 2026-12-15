@@ -98,8 +98,11 @@ export interface PersonalProjectRow extends Orderable, Timestamped {
   features: string[];
   /** Cover on the project's own page, at a medium size (not on the home-page card). */
   image_url: string | null;
-  /** Gallery photos (media bucket URLs), opened full-screen from "View Photos". */
+  /** Gallery photos (private-photos bucket addresses, or media for photos uploaded before
+   * the bucket existed), opened full-screen from "View Photos". */
   photos: string[];
+  /** When true, only visitors with an access code from the admin can open the photos. */
+  photos_locked: boolean;
   github_url: string | null;
   demo_url: string | null;
   video_url: string | null;
@@ -171,8 +174,11 @@ export interface VolunteeringEntryRow extends Orderable, Timestamped {
   highlights: KeyValue[];
   /** Cover image or organisation logo, shown beside the entry. */
   image_url: string | null;
-  /** Gallery photos (media bucket URLs), opened full-screen from the entry's Photos button. */
+  /** Gallery photos (private-photos bucket addresses, or media for photos uploaded before
+   * the bucket existed), opened full-screen from the entry's "View Photos" link. */
   photos: string[];
+  /** When true, only visitors with an access code from the admin can open the photos. */
+  photos_locked: boolean;
   /** Uploaded proof file (documents/media bucket) or an external link. */
   proof_url: string | null;
   /** The organisation's or event's own page. */
@@ -200,6 +206,33 @@ export interface TestimonialRow extends Orderable, Timestamped {
   quote: string;
   image_url: string | null;
   rating: number | null;
+}
+
+export type PhotoAccessRequestStatus = "pending" | "approved" | "declined";
+
+export interface PhotoAccessRequestRow {
+  id: string;
+  name: string;
+  email: string;
+  reason: string;
+  /** The page the visitor asked from, e.g. "/volunteering". */
+  page_path: string | null;
+  status: PhotoAccessRequestStatus;
+  created_at: string;
+  decided_at: string | null;
+}
+
+/** An issued code, as the admin sees it. The hash never leaves the server. */
+export interface PhotoAccessCodeRow {
+  id: string;
+  request_id: string | null;
+  /** Who the code is for, e.g. "Priya, recruiter at Acme". */
+  label: string;
+  email: string | null;
+  expires_at: string;
+  revoked_at: string | null;
+  last_used_at: string | null;
+  created_at: string;
 }
 
 export interface EnquiryRow {

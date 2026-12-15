@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import { getClientIp } from "@/lib/client-ip";
 import { sendContactEmails } from "@/lib/email/send-contact-emails";
 import { hashIp } from "@/lib/hash-ip";
 import { logger } from "@/lib/logger";
@@ -9,12 +10,6 @@ import { checkRateLimit } from "@/lib/rate-limit";
 import { createClient } from "@/lib/supabase/server";
 import { verifyTurnstileToken } from "@/lib/turnstile";
 import { contactSchema, type ContactInput } from "@/lib/validations/contact";
-
-function getClientIp(headersList: Headers): string {
-  const forwarded = headersList.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0].trim();
-  return headersList.get("x-real-ip") ?? "unknown";
-}
 
 export async function submitEnquiry(input: ContactInput) {
   const parsed = contactSchema.safeParse(input);
