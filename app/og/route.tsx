@@ -14,8 +14,12 @@ const COLORS = {
 
 const SIZE = { width: 1200, height: 630 };
 
+/** Shortens to at most `max` characters, ending on a whole word. */
 function truncate(text: string, max: number) {
-  return text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${(lastSpace > max / 2 ? cut.slice(0, lastSpace) : cut).replace(/[\s,;:.\-–—]+$/, "")}…`;
 }
 
 /**
