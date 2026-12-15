@@ -11,6 +11,7 @@ import { getProfile } from "@/lib/queries/profile";
 import { getPersonalProjectBySlug } from "@/lib/queries/personal-projects";
 import { getSections } from "@/lib/queries/sections";
 import { getSettings } from "@/lib/queries/settings";
+import { GENERATED_OG_IMAGE } from "@/lib/seo";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const title = `${project.title} — ${profile.full_name}`;
   const path = personalProjectHref(project.slug);
-  const image = project.image_url ?? settings.og_image_url;
+  const image = project.image_url ?? settings.og_image_url ?? GENERATED_OG_IMAGE;
   return {
     title,
     description: project.summary,
@@ -44,7 +45,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url: path,
       siteName: settings.site_title,
       type: "article",
-      ...(image && { images: [{ url: image }] }),
+      images: [{ url: image }],
     },
   };
 }

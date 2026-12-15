@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { FadeIn } from "@/components/motion/fade-in";
 import { VolunteeringEntry } from "@/components/site/volunteering/volunteering-entry";
 import { parseAccentedHeading } from "@/lib/accent-heading";
+import { GENERATED_OG_IMAGE } from "@/lib/seo";
 import { getProfile } from "@/lib/queries/profile";
 import { getSections } from "@/lib/queries/sections";
 import { getSettings } from "@/lib/queries/settings";
@@ -39,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
       url: PATH,
       siteName: settings.site_title,
       type: "website",
-      ...(settings.og_image_url && { images: [{ url: settings.og_image_url }] }),
+      images: [{ url: settings.og_image_url ?? GENERATED_OG_IMAGE }],
     },
   };
 }

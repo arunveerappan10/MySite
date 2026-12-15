@@ -2,9 +2,13 @@ import type { Metadata } from "next";
 import type { ProfileRow, SettingsRow, SocialLinkRow } from "@/lib/types";
 import { getSiteUrl } from "@/lib/site-url";
 
+/** Generated preview image (app/og/route.tsx), used when no og image is set in Settings. */
+export const GENERATED_OG_IMAGE = "/og";
+
 export function buildMetadata(settings: SettingsRow, profile: ProfileRow): Metadata {
   const siteUrl = getSiteUrl();
-  const { site_title: title, site_description: description, og_image_url: ogImage } = settings;
+  const { site_title: title, site_description: description } = settings;
+  const ogImage = settings.og_image_url ?? GENERATED_OG_IMAGE;
 
   return {
     metadataBase: new URL(siteUrl),
@@ -18,13 +22,13 @@ export function buildMetadata(settings: SettingsRow, profile: ProfileRow): Metad
       url: siteUrl,
       siteName: title,
       type: "website",
-      ...(ogImage && { images: [{ url: ogImage }] }),
+      images: [{ url: ogImage }],
     },
     twitter: {
-      card: ogImage ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title,
       description,
-      ...(ogImage && { images: [ogImage] }),
+      images: [ogImage],
     },
   };
 }
